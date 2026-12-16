@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.BeatAPI/claude-opus-5-6-mcp",
+  "title": "Claude Opus 5.6 API on BeatAPI",
+  "description": "Probe /v1/models for Opus 5.6 Day-1 launch, call live claude-opus-5-5 via Messages API, and estimate $0.07/1M Prompt Caching savings.",
+  "version": "0.1.0",
+  "websiteUrl": "https://beatapi.io/claude-opus-5-5-api",
+  "repository": {
+    "url": "https://github.com/BeatAPI/claude-opus-5-6-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@beatapi/claude-opus-5-6-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "BEATAPI_API_KEY",
+          "description": "Required for paid /v1/messages calls. Offline cost, config, and public model tools work without paid tokens.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "CLAUDE_MODEL",
+          "description": "Defaults to live claude-opus-5-5; swap to the official Opus 5.6 model ID on Day 1.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

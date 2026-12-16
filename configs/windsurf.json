@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "claude-opus-5-6": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@beatapi/claude-opus-5-6-mcp"
+      ],
+      "env": {
+        "BEATAPI_API_KEY": "sk-your-beatapi-key",
+        "CLAUDE_MODEL": "claude-opus-5-5"
+      }
+    }
+  }
+}
