@@ -1,6 +1,6 @@
 <a href="https://beatapi.io/claude-opus-5-5-api?utm_source=github&utm_medium=readme&utm_campaign=claude-opus-5-6-mcp"><img src="./assets/readme-hero.webp" width="100%" alt="Claude Opus 5.6 API MCP server on BeatAPI"></a>
 
-[Opus 5.6 Video Gallery](https://github.com/BeatAPI/awesome-opus-5-6-videos) · [API Starter](https://github.com/BeatAPI/claude-opus-5-6-api) · [MCP Server](https://github.com/BeatAPI/claude-opus-5-6-mcp) · [n8n Workflows](https://github.com/BeatAPI/n8n-nodes-claude-opus-5-6) · [YouTube Walkthrough](https://www.youtube.com/watch?v=UwExuYZVuOM)
+[Opus 5.6 Video Gallery](https://github.com/BeatAPI/awesome-opus-5-6-videos) · [API Starter](https://github.com/BeatAPI/claude-opus-5-6-api) · [MCP Server](https://github.com/BeatAPI/claude-opus-5-6-mcp) · [n8n Workflows](https://github.com/BeatAPI/n8n-nodes-claude-opus-5-6) · [YouTube Walkthrough](https://www.youtube.com/watch?v=UwExuYZVuOM) · [Podcast EP08](https://open.spotify.com/episode/1OjXVWVs8wOvpNYVQay7Dy) · [GitBook Guide](https://wmhub.gitbook.io/beatapi/model-guides/claude-opus-5-6-api-preview-guide)
 
 # Claude Opus 5.6 API MCP Server (`@beatapi/claude-opus-5-6-mcp`)
 
@@ -17,6 +17,8 @@ Lightweight stdio MCP server (`io.github.BeatAPI/claude-opus-5-6-mcp`) for **Cla
 - **01:15** Claude Opus 5.5 API live test: single-file HTML loop
 - **02:05** Fixing the loop seam without breaking the scene
 - **03:00** Opus 5.6 API pricing, prompt caching & Day-1 switch
+
+Also available as [Spotify Podcast EP08](https://open.spotify.com/episode/1OjXVWVs8wOvpNYVQay7Dy) and the [BeatAPI GitBook Preview Guide](https://wmhub.gitbook.io/beatapi/model-guides/claude-opus-5-6-api-preview-guide).
 
 ## Quick Start via `npx`
 
