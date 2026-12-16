@@ -1,12 +1,22 @@
 <a href="https://beatapi.io/claude-opus-5-5-api?utm_source=github&utm_medium=readme&utm_campaign=claude-opus-5-6-mcp"><img src="./assets/readme-hero.webp" width="100%" alt="Claude Opus 5.6 API MCP server on BeatAPI"></a>
 
-[Opus 5.6 Video Gallery](https://github.com/BeatAPI/awesome-opus-5-6-videos) · [API Starter](https://github.com/BeatAPI/claude-opus-5-6-api) · [MCP Server](https://github.com/BeatAPI/claude-opus-5-6-mcp) · [n8n Workflows](https://github.com/BeatAPI/n8n-nodes-claude-opus-5-6)
+[Opus 5.6 Video Gallery](https://github.com/BeatAPI/awesome-opus-5-6-videos) · [API Starter](https://github.com/BeatAPI/claude-opus-5-6-api) · [MCP Server](https://github.com/BeatAPI/claude-opus-5-6-mcp) · [n8n Workflows](https://github.com/BeatAPI/n8n-nodes-claude-opus-5-6) · [YouTube Walkthrough](https://www.youtube.com/watch?v=UwExuYZVuOM)
 
 # Claude Opus 5.6 API MCP Server (`@beatapi/claude-opus-5-6-mcp`)
 
 Lightweight stdio MCP server (`io.github.BeatAPI/claude-opus-5-6-mcp`) for **Claude Code, Cursor, and Windsurf**. Defaults to live **`claude-opus-5-5`** on BeatAPI (65% off official list, `$0.07/1M` cached reads) and switches to Claude Opus 5.6 via one environment variable (`CLAUDE_MODEL`) on Day 1.
 
 > **Status Check (2026-12-16):** Anthropic has **not** announced Claude Opus 5.6 yet (no official model ID or official pricing). Use `claude_opus_5_6_probe_models` to monitor live `GET /v1/models` availability at zero token cost.
+
+## Video Walkthrough: Claude Opus 5.6 API: Release Date, Pricing & Live 5.5 Test
+
+<p><a href="https://www.youtube.com/watch?v=UwExuYZVuOM"><img src="https://i.ytimg.com/vi/UwExuYZVuOM/maxresdefault.jpg" width="640" alt="Claude Opus 5.6 API: Release Date, Pricing & Live 5.5 Test"></a></p>
+
+- **00:00** Claude Opus 5.6 API release date & access status
+- **00:40** Opus 5.6 API stealth rumors vs verifiable proof
+- **01:15** Claude Opus 5.5 API live test: single-file HTML loop
+- **02:05** Fixing the loop seam without breaking the scene
+- **03:00** Opus 5.6 API pricing, prompt caching & Day-1 switch
 
 ## Quick Start via `npx`
 
