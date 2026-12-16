@@ -57,6 +57,15 @@ docker build -t claude-opus-5-6-mcp .
 docker run -i --rm -e BEATAPI_API_KEY -e CLAUDE_MODEL=claude-opus-5-5 claude-opus-5-6-mcp
 ```
 
+## Try on Glama
+
+[![Glama MCP Server](https://glama.ai/mcp/servers/@BeatAPI/claude-opus-5-6-mcp/badge)](https://glama.ai/mcp/servers/BeatAPI/claude-opus-5-6-mcp)
+
+View the [Claude Opus 5.6 API MCP Server listing on Glama](https://glama.ai/mcp/servers/BeatAPI/claude-opus-5-6-mcp) to:
+
+- browse the server's tools and check its quality score
+- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
+
 ## Live Rate Card (Checked 2026-12-16)
 
 | Model ID | Anthropic Official (per 1M) | BeatAPI Live (per 1M) | Savings |
