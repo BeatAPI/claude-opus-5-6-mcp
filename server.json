@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.BeatAPI/claude-opus-5-6-mcp",
   "title": "Claude Opus 5.6 API on BeatAPI",
-  "description": "Probe /v1/models for Opus 5.6 Day-1 launch, call live claude-opus-5-5 via Messages API, and estimate $0.07/1M Prompt Caching savings.",
+  "description": "Probe Opus 5.6 launch, call live claude-opus-5-5 Messages API & estimate BeatAPI cache cost.",
   "version": "0.1.0",
   "websiteUrl": "https://beatapi.io/claude-opus-5-5-api",
   "repository": {
