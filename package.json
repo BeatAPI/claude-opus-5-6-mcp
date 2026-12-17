@@ -1,7 +1,7 @@
 {
   "name": "@beatapi/claude-opus-5-6-mcp",
   "version": "0.1.0",
-  "description": "Claude Opus 5.6 API MCP server for Claude Code, Cursor & Windsurf via BeatAPI \u2014 live claude-opus-5-5 (65% off), /v1/models Day-1 probe & Prompt Caching cost estimator.",
+  "description": "Claude Opus 5.6 API MCP server for Claude Code, Cursor & Windsurf via BeatAPI — live claude-opus-5-5 (65% off), /v1/models Day-1 probe & Prompt Caching cost estimator.",
   "license": "MIT",
   "author": "BeatAPI",
   "type": "module",
@@ -34,5 +34,5 @@
     "type": "git",
     "url": "https://github.com/BeatAPI/claude-opus-5-6-mcp.git"
   },
-  "homepage": "https://beatapi.io/claude-opus-5-5-api"
+  "homepage": "https://beatapi.io/claude-opus-5-6-api"
 }
