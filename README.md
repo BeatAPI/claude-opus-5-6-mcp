@@ -73,6 +73,8 @@ docker run -i --rm -e BEATAPI_API_KEY -e CLAUDE_MODEL=claude-opus-5-5 claude-opu
 
 [![Glama MCP Server](https://glama.ai/mcp/servers/@BeatAPI/claude-opus-5-6-mcp/badge)](https://glama.ai/mcp/servers/BeatAPI/claude-opus-5-6-mcp)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-beatapi-claude-opus-5-6-mcp-c207de1a/badge.svg)](https://www.tensorblock.co/mcp/servers/github-beatapi-claude-opus-5-6-mcp-c207de1a)
+
 View the [Claude Opus 5.6 API MCP Server listing on Glama](https://glama.ai/mcp/servers/BeatAPI/claude-opus-5-6-mcp) to:
 
 - browse the server's tools and check its quality score
