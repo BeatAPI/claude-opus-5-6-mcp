@@ -8,7 +8,8 @@
       ],
       "env": {
         "BEATAPI_API_KEY": "sk-your-beatapi-key",
-        "CLAUDE_MODEL": "claude-opus-5-5"
+        "BEATAPI_BASE_URL": "https://direct.beatapi.io",
+        "CLAUDE_MODEL": "claude-opus-5-6"
       }
     }
   }

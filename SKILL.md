@@ -1,16 +1,18 @@
 ---
 name: claude-opus-5-6-mcp
-description: Claude Opus 5.6 API MCP server skill via BeatAPI — configure @beatapi/claude-opus-5-6-mcp in Claude Code, Cursor, or Windsurf to probe GET /v1/models for Opus 5.6, call live claude-opus-5-5 (65% off), and estimate $0.07/1M Prompt Caching cost.
+description: LIVE Claude Opus 5.6 & Sonnet 5.6 MCP server skill via BeatAPI — configure @beatapi/claude-opus-5-6-mcp in Claude Code, Cursor, or Windsurf for claude-opus-5-6 ($1.40/$7.00, 1M context, 65% off) and claude-sonnet-5-6 ($0.70/$3.50, 65% off).
 ---
 
-# Claude Opus 5.6 API MCP Server Skill (BeatAPI)
+# Claude Opus 5.6 & Sonnet 5.6 MCP Server Skill (BeatAPI)
 
-Use this skill when connecting an MCP-compatible agent client (**Claude Code**, **Cursor**, **Windsurf**, **Claude Desktop**) to BeatAPI for **Claude Opus 5.6 API** Day-1 readiness and live `claude-opus-5-5` (65% off standard pricing) execution.
+Use this skill when connecting an MCP-compatible agent client (**Claude Code**, **Cursor**, **Windsurf**, **Claude Desktop**) to BeatAPI (`https://direct.beatapi.io`, fallback `https://api.beatapi.io`) for **LIVE `claude-opus-5-6`** and **`claude-sonnet-5-6`** at **65% off** Anthropic official pricing.
 
-## Truthfulness Boundary
-- Live model today: `claude-opus-5-5` (`$1.40` input / `$0.07` cached read / `$7.00` output per 1M tokens on BeatAPI).
+## Live Facts & Pricing (2026-12-22)
+- **`claude-opus-5-6`** (default, 1M context): `$1.40` Input / `$0.07` Cached / `$1.75` Cache Write 5m / `$2.80` Cache Write 1h / `$7.00` Output per 1M tokens.
+- **`claude-sonnet-5-6`**: `$0.70` Input / `$0.07` Cached / `$0.875` Cache Write 5m / `$1.40` Cache Write 1h / `$3.50` Output per 1M tokens.
 - Official MCP Registry ID: `io.github.BeatAPI/claude-opus-5-6-mcp`
-- Homepage & API keys: https://beatapi.io/claude-opus-5-5-api
+- API Page & Keys: https://beatapi.io/claude-opus-5-6-api
+- Claude Messages Docs: https://docs.beatapi.io/api-reference/text-api/claude-messages
 
 ## Quick MCP Configuration
 ```json
@@ -21,7 +23,8 @@ Use this skill when connecting an MCP-compatible agent client (**Claude Code**, 
       "args": ["-y", "@beatapi/claude-opus-5-6-mcp"],
       "env": {
         "BEATAPI_API_KEY": "your-beatapi-key",
-        "CLAUDE_MODEL": "claude-opus-5-5"
+        "BEATAPI_BASE_URL": "https://direct.beatapi.io",
+        "CLAUDE_MODEL": "claude-opus-5-6"
       }
     }
   }
@@ -29,7 +32,7 @@ Use this skill when connecting an MCP-compatible agent client (**Claude Code**, 
 ```
 
 ## Available MCP Tools
-- **Day-1 Launch Probe**: Queries `GET https://api.beatapi.io/v1/models` with zero paid tokens to detect official Opus 5.6 model IDs.
-- **Live Messages API Call**: Sends Anthropic-compatible `/v1/messages` requests with ephemeral Prompt Caching enabled.
-- **Prompt Caching Cost Estimator**: Calculates offline token savings (`$0.07/1M` cached read vs `$0.40/1M` official).
-- **Client Config Generator**: Outputs ready-to-paste configs for Claude Code, Cursor, and Windsurf.
+- **Live Model Probe (`claude_opus_5_6_probe_models`)**: Queries `GET https://direct.beatapi.io/v1/models` with zero paid tokens to list live Claude 5.6 model IDs.
+- **Live Messages API Call (`claude_opus_5_6_message`)**: Sends Anthropic-compatible `/v1/messages` requests with ephemeral Prompt Caching enabled (`claude-opus-5-6` default; supports `claude-sonnet-5-6`, `claude-opus-5-5`, `claude-sonnet-5-5`).
+- **Prompt Caching Cost Estimator (`claude_opus_5_6_cost_estimate`)**: Calculates offline token savings for Opus 5.6 and Sonnet 5.6 (`$0.07/1M` cached read, 65% off official).
+- **Client Config Generator (`claude_opus_5_6_client_config`)**: Outputs ready-to-paste configs for Claude Code, Cursor, and Windsurf.

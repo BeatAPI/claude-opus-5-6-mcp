@@ -1,7 +1,7 @@
 {
   "name": "@beatapi/claude-opus-5-6-mcp",
-  "version": "0.1.0",
-  "description": "Claude Opus 5.6 API MCP server for Claude Code, Cursor & Windsurf via BeatAPI — live claude-opus-5-5 (65% off), /v1/models Day-1 probe & Prompt Caching cost estimator.",
+  "version": "0.2.0",
+  "description": "LIVE Claude Opus 5.6 ($1.40/$7.00) & Sonnet 5.6 ($0.70/$3.50) MCP server for Claude Code, Cursor & Windsurf via BeatAPI (65% off, 1M context, $0.07/1M Prompt Caching).",
   "license": "MIT",
   "author": "BeatAPI",
   "type": "module",

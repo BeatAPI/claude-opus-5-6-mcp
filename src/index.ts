@@ -6,9 +6,9 @@ import { z } from 'zod';
 import { SNAPSHOT, estimateCost } from './pricing.js';
 
 const DEFAULT_MODEL = process.env.CLAUDE_MODEL || SNAPSHOT.default_live_model;
-const BASE_URL = (process.env.BEATAPI_BASE_URL || 'https://api.beatapi.io').replace(/\/$/, '');
+const BASE_URL = (process.env.BEATAPI_BASE_URL || SNAPSHOT.base_url).replace(/\/$/, '');
 
-const server = new McpServer({ name: 'claude-opus-5-6-mcp', version: '0.1.0' });
+const server = new McpServer({ name: 'claude-opus-5-6-mcp', version: '0.2.0' });
 const nonNegInt = z.number().int().nonnegative();
 
 function ok(data: unknown) {
@@ -18,7 +18,7 @@ function ok(data: unknown) {
 server.registerTool(
   'claude_opus_5_6_probe_models',
   {
-    description: 'Zero-cost live check against BeatAPI GET /v1/models to see live Claude Opus IDs and detect Day-1 Opus 5.6 availability.',
+    description: 'Zero-cost live check against BeatAPI GET /v1/models to list live Claude 5.6 (claude-opus-5-6, claude-sonnet-5-6) and compatible Claude model IDs.',
     inputSchema: {},
   },
   async () => {
@@ -45,7 +45,7 @@ server.registerTool(
 server.registerTool(
   'claude_opus_5_6_message',
   {
-    description: 'Send one paid Anthropic Messages API request via BeatAPI. Defaults to live claude-opus-5-5 (65% off); swap via CLAUDE_MODEL on Day 1.',
+    description: 'Send one paid Anthropic Messages API request via BeatAPI (https://direct.beatapi.io/v1/messages). Defaults to LIVE claude-opus-5-6 (1M context, 65% off); also supports claude-sonnet-5-6, claude-opus-5-5, and claude-sonnet-5-5.',
     inputSchema: {
       prompt: z.string().trim().min(1),
       system: z.string().optional(),
@@ -88,19 +88,30 @@ server.registerTool(
 server.registerTool(
   'claude_opus_5_6_cost_estimate',
   {
-    description: 'Offline cost estimator comparing BeatAPI live claude-opus-5-5 ($1.40 / $0.07 cached / $7.00 per 1M) vs Anthropic official list rates.',
+    description: 'Offline cost estimator comparing BeatAPI LIVE claude-opus-5-6 ($1.40 / $0.07 cached / $7.00) and claude-sonnet-5-6 ($0.70 / $0.07 cached / $3.50) vs Anthropic official 65%-higher list rates.',
     inputSchema: {
+      model: z.string().trim().min(1).default('claude-opus-5-6'),
       input_tokens: nonNegInt.default(15000),
       cached_read_tokens: nonNegInt.default(100000),
+      cache_write_5m_tokens: nonNegInt.default(0),
+      cache_write_1h_tokens: nonNegInt.default(0),
       output_tokens: nonNegInt.default(6000),
       turns: nonNegInt.min(1).max(500).default(8),
     },
   },
-  async ({ input_tokens, cached_read_tokens, output_tokens, turns }) =>
+  async ({ model, input_tokens, cached_read_tokens, cache_write_5m_tokens, cache_write_1h_tokens, output_tokens, turns }) =>
     ok({
       ...SNAPSHOT,
       active_default_model: DEFAULT_MODEL,
-      estimate: estimateCost(input_tokens, cached_read_tokens, output_tokens, turns),
+      estimate: estimateCost(
+        input_tokens,
+        cached_read_tokens,
+        output_tokens,
+        turns,
+        model,
+        cache_write_5m_tokens,
+        cache_write_1h_tokens,
+      ),
     }),
 );
 
@@ -113,7 +124,7 @@ const CONFIG_MAP = {
 server.registerTool(
   'claude_opus_5_6_client_config',
   {
-    description: 'Offline lookup returning Claude Code, Cursor, or Windsurf setup snippets for BeatAPI Day-1 Opus 5.6 swap.',
+    description: 'Offline lookup returning Claude Code, Cursor, or Windsurf MCP setup snippets for LIVE claude-opus-5-6 & claude-sonnet-5-6 on BeatAPI.',
     inputSchema: {
       client: z.enum(['claude_code', 'cursor', 'windsurf']).default('claude_code'),
     },
@@ -124,8 +135,9 @@ server.registerTool(
       client,
       default_live_model: DEFAULT_MODEL,
       base_url: BASE_URL,
+      fallback_base_url: SNAPSHOT.fallback_base_url,
       snippet,
-      docs_url: 'https://docs.beatapi.io',
+      docs_url: SNAPSHOT.docs_url,
       pricing_url: 'https://beatapi.io/pricing',
     });
   },
