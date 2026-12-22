@@ -45,6 +45,29 @@ export const SNAPSHOT = {
   },
 } as const;
 
+export const OPUS_5_6_MODEL = 'claude-opus-5-6';
+export const SONNET_5_6_MODEL = 'claude-sonnet-5-6';
+
+export function classifyClaudeModels(ids: string[], defaultModel: string = SNAPSHOT.default_live_model) {
+  const cleanIds = ids.filter((id) => typeof id === 'string' && id.length > 0).sort();
+  const claudeIds = cleanIds.filter((id) => /claude|opus|sonnet/i.test(id));
+  const opus56 = cleanIds.filter((id) => id === OPUS_5_6_MODEL);
+  const sonnet56 = cleanIds.filter((id) => id === SONNET_5_6_MODEL);
+  const opusDetected = opus56.length > 0;
+  const sonnetDetected = sonnet56.length > 0;
+  const recommended = opusDetected ? OPUS_5_6_MODEL : (sonnetDetected ? SONNET_5_6_MODEL : null);
+  return {
+    opus_5_6_detected: opusDetected,
+    sonnet_5_6_detected: sonnetDetected,
+    opus_5_6_models: opus56,
+    sonnet_5_6_models: sonnet56,
+    recommended_model: recommended,
+    default_model: defaultModel,
+    active_default_model: defaultModel,
+    live_claude_models: claudeIds,
+  };
+}
+
 export function estimateCost(
   inputTokens: number,
   cachedReadTokens: number,

@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
-import { SNAPSHOT, estimateCost } from './pricing.js';
+import { SNAPSHOT, classifyClaudeModels, estimateCost } from './pricing.js';
 
 const DEFAULT_MODEL = process.env.CLAUDE_MODEL || SNAPSHOT.default_live_model;
 const BASE_URL = (process.env.BEATAPI_BASE_URL || SNAPSHOT.base_url).replace(/\/$/, '');
@@ -28,16 +28,11 @@ server.registerTool(
     const res = await fetch(`${BASE_URL}/v1/models`, { headers, signal: AbortSignal.timeout(30000), redirect: 'error' });
     if (!res.ok) throw new Error(`BeatAPI /v1/models returned HTTP ${res.status}`);
     const data = (await res.json()) as { data?: Array<{ id?: string }> };
-    const ids = (data.data || []).map((m) => m.id || '').filter(Boolean).sort();
-    const claudeIds = ids.filter((id) => /claude|opus/i.test(id));
-    const opus56 = claudeIds.filter((id) => /5[-.]6/.test(id));
+    const ids = (data.data || []).map((m) => m.id || '').filter(Boolean);
     return ok({
       endpoint: `${BASE_URL}/v1/models`,
       as_of_snapshot: SNAPSHOT.as_of,
-      opus_5_6_detected: opus56.length > 0,
-      opus_5_6_models: opus56,
-      active_default_model: DEFAULT_MODEL,
-      live_claude_models: claudeIds,
+      ...classifyClaudeModels(ids, DEFAULT_MODEL),
     });
   },
 );
@@ -88,7 +83,7 @@ server.registerTool(
 server.registerTool(
   'claude_opus_5_6_cost_estimate',
   {
-    description: 'Offline cost estimator comparing BeatAPI LIVE claude-opus-5-6 ($1.40 / $0.07 cached / $7.00) and claude-sonnet-5-6 ($0.70 / $0.07 cached / $3.50) vs Anthropic official 65%-higher list rates.',
+    description: 'Offline cost estimator for BeatAPI LIVE claude-opus-5-6 ($1.40 / $0.07 cached / $7.00) and claude-sonnet-5-6 ($0.70 / $0.07 cached / $3.50). BeatAPI input and output rates are 65% below Anthropic list prices.',
     inputSchema: {
       model: z.string().trim().min(1).default('claude-opus-5-6'),
       input_tokens: nonNegInt.default(15000),
