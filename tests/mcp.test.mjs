@@ -138,7 +138,7 @@ test('MCP stdio server lists 4 tools with accurate discount wording and runs LIV
     });
     const cfg = JSON.parse(cfgRes.content[0].text);
     assert.equal(cfg.default_live_model, 'claude-opus-5-6');
-    assert.equal(cfg.docs_url, 'https://docs.beatapi.io/api-reference/text-api/claude-messages');
+    assert.equal(cfg.docs_url, 'https://beatapi.io/docs/api-reference/text-api/claude-messages');
     assert.ok(cfg.snippet.includes('@beatapi/claude-opus-5-6-mcp'));
     assert.ok(cfg.snippet.includes('claude-opus-5-6'));
   } finally {

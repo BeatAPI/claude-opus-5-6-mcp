@@ -12,7 +12,7 @@ Use this skill when connecting an MCP-compatible agent client (**Claude Code**, 
 - **`claude-sonnet-5-6`**: `$0.70` Input / `$0.07` Cached / `$0.875` Cache Write 5m / `$1.40` Cache Write 1h / `$3.50` Output per 1M tokens.
 - Official MCP Registry ID: `io.github.BeatAPI/claude-opus-5-6-mcp`
 - API Page & Keys: https://beatapi.io/claude-opus-5-6-api
-- Claude Messages Docs: https://docs.beatapi.io/api-reference/text-api/claude-messages
+- Claude Messages Docs: https://beatapi.io/docs/api-reference/text-api/claude-messages
 
 ## Quick MCP Configuration
 ```json

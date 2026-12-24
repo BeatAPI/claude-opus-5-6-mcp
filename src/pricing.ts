@@ -12,7 +12,7 @@ export const SNAPSHOT = {
   protocol: 'anthropic-messages',
   base_url: 'https://direct.beatapi.io',
   fallback_base_url: 'https://api.beatapi.io',
-  docs_url: 'https://docs.beatapi.io/api-reference/text-api/claude-messages',
+  docs_url: 'https://beatapi.io/docs/api-reference/text-api/claude-messages',
   rates_usd_per_1m: {
     claude_opus_5_6_beatapi: {
       input: 1.4,
